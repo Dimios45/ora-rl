@@ -1,3 +1,33 @@
+# SpongeRL · Ora on a bimanual YAM
+
+This fork adds six MuJoCo scenes, GRPO training tools and a paired comparison of base Ora with SpongeRL Update 6. The task is to put every yellow sponge ball in the box, using one hand at a time.
+
+**[Watch the comparison](https://dimios45-spongebench-30.static.hf.space/)** · [Hardware trials](https://dimios45-spongebench-30.static.hf.space/#real-1) · [Checkpoints](https://huggingface.co/Dimios45/spongerl) · [Reproduce the benchmark](docs/spongebench/README.md) · [Training guide](docs/spongebench/training.md)
+
+| Recorded result | Base Ora | SpongeRL |
+|---|---:|---:|
+| All balls placed in simulation | 1/30 | 3/30 |
+| Balls placed across simulated trials | 51/135 | 59/135 |
+| Mean timed reward on the 21 four-ball scenes | 0.295 | 0.438 |
+| Operator-labeled hardware successes | 2/5 | 4/5 |
+
+These are small samples. Each simulated layout was attempted once per model. The five physical setups were recreated by hand and scored by the operator. See [what the results mean](docs/spongebench/README.md#reading-the-results) before comparing success rates.
+
+## Start with a local simulation
+
+From the repository root, use Python 3.12 and [uv](https://docs.astral.sh/uv/). The following smoke test needs no robot, policy weights or GPU server.
+
+```bash
+uv run --no-project --python 3.12 --with mujoco==4.0.1 --with numpy --with scipy \
+  python -m scripts.real2sim.sponge_replay --seed 3 --headless
+```
+
+Remove `--headless` for the desktop viewer. This checks the free-box scene with the arms holding home. The [published comparison](docs/spongebench/README.md#render-the-30-starts) uses an anchored box, hardware-derived timing and a separate set of scenes.
+
+[Scene catalog](docs/spongebench/README.md#scene-catalog) · [Measured geometry](scripts/real2sim/measurements.md) · [Space source](scripts/real2sim/showcase) · [Upstream repository](https://github.com/vovw/ora-rl)
+
+---
+
 # Ora: Real-Time, Long-Context Robot Intelligence
 
 [![Play with Ora on Hugging Face](docs/media/play-with-ora.svg)](https://huggingface.co/spaces/Amazon-FAR/Ora)

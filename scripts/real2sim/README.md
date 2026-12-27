@@ -1,3 +1,5 @@
+> **Looking for SpongeBench-30?** The [fork guide](../../docs/spongebench/README.md) covers the published anchored-box comparison, hardware trials, installation and training. The notes below describe the original scene and standalone exports.
+
 # Four-bottle scene preview
 
 From the repository root with ABC-Sim and the i2rt_yam assets installed, run

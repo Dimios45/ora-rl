@@ -1,3 +1,5 @@
+> **Looking for SpongeBench-30?** The [fork guide](../docs/spongebench/README.md) covers the published anchored-box comparison, hardware trials, installation and training. The notes below describe the original scene and standalone exports.
+
 # SpongeRL · YAM Real2Sim
 
 Pick up four yellow smiley balls one at a time, lift each above the cardboard rim and release it into the box. Use one hand at a time and avoid touching the box.
