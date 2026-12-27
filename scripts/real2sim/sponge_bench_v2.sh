@@ -13,7 +13,7 @@ bench=("$py" -u -m scripts.real2sim.sponge_bench)
 socket=$HOME/.ssh/bart-omen.sock
 host="${ORA_SSH_HOST:?Set ORA_SSH_HOST in .real2sim.local or your environment}"
 omen=(ssh -o BatchMode=yes -S "$socket" "$host")
-mkdir -p "$d"
+mkdir -p "$d" outputs/spongebench-30-v1
 exec 9>"$d/suite.lock"
 flock -n 9
 idle() {

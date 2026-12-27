@@ -1173,7 +1173,7 @@ def test_train_eval_command_uses_official_sim_decode_and_no_stop_on_success(tmp_
 
     from modal_dev.rl import rollout, train
 
-    args = train.build_parser().parse_args(["--run-name", "plates-test"])
+    args = train.build_parser().parse_args(["--run-name", "plates-test", "--eval-max-chunks", "270"])
     assert args.max_context_tokens == 65536
     assert math.isclose(args.mem_fraction, 0.78, rel_tol=1e-6)
     assert args.success_hold_chunks == 5
@@ -1198,6 +1198,7 @@ def test_train_eval_command_uses_official_sim_decode_and_no_stop_on_success(tmp_
     )
     assert "--no-stop-on-success" in eval_cmd
     parsed_eval = rollout.build_arg_parser().parse_args(eval_cmd[3:])
+    assert parsed_eval.max_chunks == 270 and args.max_chunks == 250
     assert parsed_eval.stop_on_success is False
     assert math.isclose(parsed_eval.action_temperature, 0.05, rel_tol=1e-6)
     assert parsed_eval.action_top_k == 25

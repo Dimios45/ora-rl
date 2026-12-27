@@ -10,7 +10,7 @@ SGLang and PyTorch each own 100% of the 80GB H100 VRAM with zero fragmentation:
      reference logprobs + windowed clipped GRPO + Schulman k3 KL update, saves
      LoRA adapter to `/vol/outputs/rl/<run_name>/iter-XXXX/adapter/`, and merges
      into `/tmp/rl_active_ckpt` (preserving all Ora sidecars) for the next rollout.
-  3. Optional periodic greedy evaluation + JSONL (and optional W&B) metric logging.
+  3. Optional periodic SIM-preset evaluation + JSONL (and optional W&B) metric logging.
 """
 
 from __future__ import annotations
@@ -443,7 +443,7 @@ def run_training_loop(
                 last_by_time = remaining < longest_iteration * 1.08 + reserve * (1 + int(due))
                 print(f"[train] YAM remaining {remaining:.0f}s, longest iteration {longest_iteration:.0f}s, "
                       f"eval reserve {reserve:.0f}s, final={last_by_time}", flush=True)
-            # 3. Optional periodic greedy evaluation on active_ckpt.
+            # 3. Optional periodic SIM-preset evaluation on active_ckpt.
             eval_summary: dict[str, Any] | None = None
             if args.eval_every > 0 and ((it + 1) % args.eval_every == 0 or (it + 1) == int(args.iters) or last_by_time):
                 eval_dir = tmp_root / f"{args.run_name}_{iter_tag}_eval"
@@ -624,7 +624,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--lora-alpha", type=int, default=32)
     parser.add_argument("--lora-dropout", type=float, default=0.0)
     # Eval, resume, logging
-    parser.add_argument("--eval-every", type=int, default=0, help="Run greedy eval every N iters (0 disables).")
+    parser.add_argument("--eval-every", type=int, default=0, help="Run SIM-preset eval every N iters (0 disables).")
     parser.add_argument("--eval-seeds", type=str, default="", help="Comma-separated eval seeds (defaults to --seeds).")
     parser.add_argument("--resume", action="store_true", help="Resume from latest saved adapter in run dir.")
     parser.add_argument("--keep-rollouts", action="store_true", help="Keep per-iter .pt rollout batches in tmp-dir.")
