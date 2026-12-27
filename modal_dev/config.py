@@ -118,6 +118,7 @@ def configured_secrets() -> list[modal.Secret]:
 
 # Files excluded when syncing the local repo into /workspace at container start.
 LOCAL_DIR_IGNORE: list[str] = [
+    "playground.env",  # Local station USB assignments and machine-specific settings.
     ".git",
     ".git/**",
     ".cache",
