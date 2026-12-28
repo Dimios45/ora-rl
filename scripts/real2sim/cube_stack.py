@@ -13,7 +13,7 @@ import numpy as np
 from scripts.real2sim.bottle_sim import BottleSim
 
 ROOT = Path(__file__).resolve().parents[2]
-SCENE = ROOT / "ora_cube_scene"
+SCENE = ROOT / "ora_sim/ora_cube_scene"
 TABLE = 0.75
 DEFAULT = dict(
     edge_mm=30,
@@ -50,7 +50,7 @@ def label(letter, color):
 
 
 def build(config=DEFAULT, root=SCENE):
-    src = ROOT / "ora_roll_scene"
+    src = ROOT / "ora_sim/ora_roll_scene"
     root.mkdir(exist_ok=True, parents=True)
     shutil.copytree(src / "assets", root / "assets", dirs_exist_ok=True)
     for f in ("LICENSE", "NOTICE", "lenses.json"):

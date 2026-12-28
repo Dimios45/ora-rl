@@ -46,12 +46,12 @@ Nine recordings ended by manual interruption. Base trial 5 reached the time limi
 
 | Task | Assets and instructions | Purpose |
 |---|---|---|
-| `yam_sponge` | [Smiley balls](../../ora_sponge_scene/README.md) | Pick and drop, 4–6 balls in the benchmark |
-| `yam_two_bottles` | [Bottle scene](../../ora_eval_scene) · [Setup](../../scripts/real2sim/README.md) | Place both bottles upright |
-| Bottle variant | [Tropicana](../../ora_tropicana_scene/README.md) | Alternative bottle geometry and textures |
-| `yam_roll_marker` | [Roll and marker](../../ora_roll_scene/README.md) | Stand the roll upright and insert the marker |
-| `yam_uncap_sort` | [Marker sorting](../../ora_uncap_scene/README.md) | Separate caps and bodies into two trays |
-| `yam_cube_stack` | [Letter cubes](../../ora_cube_scene/README.md) | Build an alphabetically ordered stack |
+| `yam_sponge` | [Smiley balls](../../ora_sim/ora_sponge_scene/README.md) | Pick and drop, 4–6 balls in the benchmark |
+| `yam_two_bottles` | [Bottle scene](../../ora_sim/ora_eval_scene) · [Setup](../../scripts/real2sim/README.md) | Place both bottles upright |
+| Bottle variant | [Tropicana](../../ora_sim/ora_tropicana_scene/README.md) | Alternative bottle geometry and textures |
+| `yam_roll_marker` | [Roll and marker](../../ora_sim/ora_roll_scene/README.md) | Stand the roll upright and insert the marker |
+| `yam_uncap_sort` | [Marker sorting](../../ora_sim/ora_uncap_scene/README.md) | Separate caps and bodies into two trays |
+| `yam_cube_stack` | [Letter cubes](../../ora_sim/ora_cube_scene/README.md) | Build an alphabetically ordered stack |
 
 The separate ABC task uses [bottle dwell scoring](../../ora/sim/abc/bottle_reward.py). The I2RT mesh license is included in each assets folder. The scene-specific READMEs also describe earlier standalone bundles. Local recordings, generated media and model weights are excluded from this checkout.
 
@@ -71,13 +71,13 @@ py=envs/abc-sim/.venv/bin/python
 "$py" -m pytest -q modal_dev/tests/test_sponge_bench.py modal_dev/tests/test_sponge_reward.py
 ```
 
-Expect 30 validated starts, four images per scene under `$SPONGEBENCH_OUT/starts`, a ZIP and a checksummed manifest. The [frozen layout file](../../ora_sponge_scene/spongebench-30-v1.json) retains its original V1 name. [Suite definitions](../../ora_sponge_scene/SPONGEBENCH.md) apply across versions. V1 uses the old controller and timing. V2 adds measured delays and fitted gains with a movable box. V2-fixed keeps those changes and anchors the box. Keep their outputs separate.
+Expect 30 validated starts, four images per scene under `$SPONGEBENCH_OUT/starts`, a ZIP and a checksummed manifest. The [frozen layout file](../../ora_sim/ora_sponge_scene/spongebench-30-v1.json) retains its original V1 name. [Suite definitions](../../ora_sim/ora_sponge_scene/SPONGEBENCH.md) apply across versions. V1 uses the old controller and timing. V2 adds measured delays and fitted gains with a movable box. V2-fixed keeps those changes and anchors the box. Keep their outputs separate.
 
 ## Calibration and limitations
 
 The top D435 image is cropped from 1280 × 720 at (160, 180) to 960 × 540. Each D405 wrist view is reduced to 640 × 360. The client sends JPEG quality 85 and a 14-value joint and gripper state. The recorded no-prefetch delays leave the previous target active while simulation time and scoring advance. A five-command chunk at 30 Hz does not imply six new observations every second.
 
-The calibrated first-joint spacing is approximately 547 mm. The reported physical measurement was 460 mm and the nominal CAD is 610 mm. Verify the rotation centers before using the fit elsewhere. Never apply fitted offsets to physical encoders. The 69 mm spheres approximate foam with compliant contacts. Their 16 g mass, the box's 140 g mass and grip friction need independent measurement. See the [calibration comparison](../../ora_sponge_scene/BENCH_V2.md).
+The calibrated first-joint spacing is approximately 547 mm. The reported physical measurement was 460 mm and the nominal CAD is 610 mm. Verify the rotation centers before using the fit elsewhere. Never apply fitted offsets to physical encoders. The 69 mm spheres approximate foam with compliant contacts. Their 16 g mass, the box's 140 g mass and grip friction need independent measurement. See the [calibration comparison](../../ora_sim/ora_sponge_scene/BENCH_V2.md).
 
 ## Audit an existing evaluation
 

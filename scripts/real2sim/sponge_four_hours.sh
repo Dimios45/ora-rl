@@ -5,16 +5,24 @@ cd "$dir"
 volume=/workspace/sponge-rl
 source "$volume/a100/fast.sh"
 cd "$dir"
-for item in ora serving envs ora_sponge_scene ora_uncap_scene; do
+for item in ora serving envs; do
     [[ -e "$item" ]] || ln -s "/opt/ora/$item" "$item"
+done
+# Older restored RunPod images store these scenes directly under /opt/ora.
+mkdir -p ora_sim
+for scene in ora_sponge_scene ora_uncap_scene; do
+    [[ -d "ora_sim/$scene" ]] && continue
+    src="/opt/ora/ora_sim/$scene"
+    [[ -d "$src" ]] || src="/opt/ora/$scene"
+    ln -s "$src" "ora_sim/$scene"
 done
 for item in /opt/ora/scripts/real2sim/*.py; do
     [[ -e scripts/real2sim/${item##*/} ]] || ln -s "$item" scripts/real2sim/
 done
 export PYTHONPATH="$dir:$PYTHONPATH"
 export ORA_SPONGE_TIMED=1 ORA_SPONGE_LIVE=1
-export ORA_SPONGE_STARTS="${ORA_SPONGE_STARTS:-$dir/ora_sponge_scene/training/scenes.json}"
-export ORA_SPONGE_POOL="${ORA_SPONGE_POOL:-$dir/ora_sponge_scene/training/three-visible.json}"
+export ORA_SPONGE_STARTS="${ORA_SPONGE_STARTS:-$dir/ora_sim/ora_sponge_scene/training/scenes.json}"
+export ORA_SPONGE_POOL="${ORA_SPONGE_POOL:-$dir/ora_sim/ora_sponge_scene/training/three-visible.json}"
 if [[ ${1:-check} == check ]]; then
     CUDA_VISIBLE_DEVICES="" "$SGLANG_PYTHON" -m pytest -q modal_dev/tests/test_grpo.py modal_dev/tests/test_sponge_reward.py
     "$ABC_SIM_PYTHON" - <<'PY'

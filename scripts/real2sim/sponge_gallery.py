@@ -97,7 +97,7 @@ def chart(layouts, starts):
 
 def build():
     PUB.mkdir(exist_ok=True)
-    layouts = json.loads((ROOT / "ora_sponge_scene/starts.json").read_text())
+    layouts = json.loads((ROOT / "ora_sim/ora_sponge_scene/starts.json").read_text())
     rows = []
     starts = {}
     for group, name, label in BATCHES:

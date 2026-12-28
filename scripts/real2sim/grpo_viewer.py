@@ -28,7 +28,7 @@ def verify(sim, data, min_closure):
 
 
 def build(root):
-    sim = BottleSim(Path("ora_eval_scene"))
+    sim = BottleSim(Path("ora_sim/ora_eval_scene"))
     rows = []
     for stage in ("rollout", "eval"):
         summary = root / f"{stage}_summary.json"

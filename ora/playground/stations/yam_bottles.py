@@ -25,7 +25,7 @@ class BottleStation:
     prompt = "Stand both bottles upright in the cardboard box, one at a time."
 
     def __init__(self, args):
-        root = Path(__file__).resolve().parents[3] / self.scene
+        root = Path(__file__).resolve().parents[3] / "ora_sim" / self.scene
         self.sim = self.simulation(root)
         self.maps = optics(root / "lenses.json")
         self.top = mj.Renderer(self.sim.model, height=720, width=1280)

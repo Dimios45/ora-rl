@@ -10,7 +10,7 @@ import numpy as np
 from scripts.real2sim.bottle_sim import BottleSim
 
 ROOT = Path(__file__).resolve().parents[2]
-SCENE = ROOT / "ora_uncap_scene"
+SCENE = ROOT / "ora_sim/ora_uncap_scene"
 PROMPT = (
     "Uncap all three markers, one at a time, using both hands. Pull each black cap straight off. "
     "Put every cap in the red box on the right and every uncapped pen in the black box on the left. "
@@ -38,7 +38,7 @@ def pose(center, yaw):
 
 
 def build(root=SCENE, fit=0.00012):
-    source = ROOT / "ora_roll_scene"
+    source = ROOT / "ora_sim/ora_roll_scene"
     root.mkdir(parents=True, exist_ok=True)
     shutil.copytree(source / "assets", root / "assets", dirs_exist_ok=True)
     for f in ["lenses.json", "LICENSE", "NOTICE"]:

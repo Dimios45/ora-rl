@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from ora_uncap_scene.clearance import ArmGuard
+from ora_sim.ora_uncap_scene.clearance import ArmGuard
 from scripts.real2sim.uncap_demo import TASK, plan
 from scripts.real2sim.uncap_sequence import SequencedStation
 

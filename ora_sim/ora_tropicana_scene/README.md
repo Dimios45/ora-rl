@@ -29,8 +29,8 @@ Both upright bottles are sampled over the visible tabletop. There is no side ass
 ## Reproduction in the source checkout
 
     python scripts/real2sim/tropicana.py
-    python scripts/real2sim/plan_pick.py --root ora_tropicana_scene
+    python scripts/real2sim/plan_pick.py --root ora_sim/ora_tropicana_scene
     python scripts/real2sim/render_tropicana.py
     python scripts/real2sim/render_layouts.py
 
-Pass --scene ora_tropicana_scene to scripts.real2sim.ora_eval to select the new scene. Use --layout-seed 1 --episodes 10 to evaluate layouts 1–10. Without a layout seed the initial seed is random. Each result stores the seed and bottle poses. The wider layout uses the full top camera frame resized to 960 × 540. Positive seeds now refer to this full-workspace distribution. The default benchmark is unchanged.
+Pass --scene ora_sim/ora_tropicana_scene to scripts.real2sim.ora_eval to select the new scene. Use --layout-seed 1 --episodes 10 to evaluate layouts 1–10. Without a layout seed the initial seed is random. Each result stores the seed and bottle poses. The wider layout uses the full top camera frame resized to 960 × 540. Positive seeds now refer to this full-workspace distribution. The default benchmark is unchanged.

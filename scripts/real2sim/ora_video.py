@@ -20,7 +20,7 @@ from scripts.real2sim.ora_eval import optics
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
-    parser.add_argument("--scene", type=Path, default=Path("ora_eval_scene"))
+    parser.add_argument("--scene", type=Path, default=Path("ora_sim/ora_eval_scene"))
     args = parser.parse_args()
     out = args.run
     sim = BottleSim(args.scene)

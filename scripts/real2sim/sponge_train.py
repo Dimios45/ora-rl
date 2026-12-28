@@ -65,7 +65,7 @@ def train_run():
 
     assert os.environ["ORA_SPONGE_TIMED"] == "1"
     scenes = json.loads(Path(os.environ["ORA_SPONGE_STARTS"]).read_text())["scenes"]
-    pool = json.loads(Path(os.environ.get("ORA_SPONGE_POOL", "ora_sponge_scene/training/three-visible.json")).read_text())
+    pool = json.loads(Path(os.environ.get("ORA_SPONGE_POOL", "ora_sim/ora_sponge_scene/training/three-visible.json")).read_text())
     assert len(pool) == 38 and len({r["seed"] for r in pool}) == 38
     for row in pool:
         seed = row["seed"]

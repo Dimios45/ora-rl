@@ -1,6 +1,6 @@
 # SpongeBench-30 v1
 
-Each policy receives the same 30 initial MuJoCo states in the same order. Each state has an anchored cardboard box, two YAM arms at the original home pose, and 4–6 smiley balls. The assignment was frozen before the first policy call. The manifest is `ora_sponge_scene/spongebench-30-v1.json` (SHA-256 `739510680a340edc2a1a50a69fb26cdc3d9819b2ac1b2562ee0f89147a01b95f`). Do not add these layouts to the training pool.
+Each policy receives the same 30 initial MuJoCo states in the same order. Each state has an anchored cardboard box, two YAM arms at the original home pose, and 4–6 smiley balls. The assignment was frozen before the first policy call. The manifest is `ora_sim/ora_sponge_scene/spongebench-30-v1.json` (SHA-256 `739510680a340edc2a1a50a69fb26cdc3d9819b2ac1b2562ee0f89147a01b95f`). Do not add these layouts to the training pool.
 
 |Suite|Episodes|Left + right|Constraint|
 |---|---:|---|---|

@@ -9,9 +9,9 @@ def package():
     out = root / "outputs/sponge"
     dest = out / "SpongeRL.zip"
     files = [root / "LICENSE", root / "NOTICE", out / "results.json"]
-    files.extend((root / "ora_sponge_scene").glob("*.json"))
-    files.extend((root / "ora_sponge_scene/assets").glob("*.stl"))
-    files.extend([root / "ora_sponge_scene/assets/LICENSE", root / "ora_sponge_scene/scene.xml"])
+    files.extend((root / "ora_sim/ora_sponge_scene").glob("*.json"))
+    files.extend((root / "ora_sim/ora_sponge_scene/assets").glob("*.stl"))
+    files.extend([root / "ora_sim/ora_sponge_scene/assets/LICENSE", root / "ora_sim/ora_sponge_scene/scene.xml"])
     files.extend(
         root / "scripts/real2sim" / f"{n}.py" for n in ("sponge", "sponge_replay", "sponge_reward", "bottle_sim")
     )
@@ -19,7 +19,7 @@ def package():
     with ZipFile(dest.with_suffix(".tmp"), "w", ZIP_DEFLATED) as z:
         for p in files:
             z.write(p, p.relative_to(root))
-        z.write(root / "ora_sponge_scene/README.md", "README.md")
+        z.write(root / "ora_sim/ora_sponge_scene/README.md", "README.md")
     dest.with_suffix(".tmp").replace(dest)
     return dest
 

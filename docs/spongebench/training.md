@@ -30,11 +30,11 @@ A context limit of 65,536 tokens is the default after the upstream merge. The tr
 
 ## Reproduce the seed selection
 
-Use the ABC environment from the [setup instructions](README.md#render-the-30-starts). The committed [training library](../../ora_sponge_scene/training/scenes.json) contains 100 starts. The [pool](../../ora_sponge_scene/training/three-visible.json) contains 38 starts where three projected ball centers fall inside the top crop. The fourth ball may be partially visible. All four count toward the reward.
+Use the ABC environment from the [setup instructions](README.md#render-the-30-starts). The committed [training library](../../ora_sim/ora_sponge_scene/training/scenes.json) contains 100 starts. The [pool](../../ora_sim/ora_sponge_scene/training/three-visible.json) contains 38 starts where three projected ball centers fall inside the top crop. The fourth ball may be partially visible. All four count toward the reward.
 
 ```bash
-export ORA_SPONGE_STARTS="$PWD/ora_sponge_scene/training/scenes.json"
-export ORA_SPONGE_POOL="$PWD/ora_sponge_scene/training/three-visible.json"
+export ORA_SPONGE_STARTS="$PWD/ora_sim/ora_sponge_scene/training/scenes.json"
+export ORA_SPONGE_POOL="$PWD/ora_sim/ora_sponge_scene/training/three-visible.json"
 export ORA_SPONGE_TIMED=1
 envs/abc-sim/.venv/bin/python - <<'PY'
 import json, os, random

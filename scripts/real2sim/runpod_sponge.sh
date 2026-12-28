@@ -13,8 +13,16 @@ fi
 if [[ "$mode" == check ]]; then export CUDA_VISIBLE_DEVICES=""; fi
 source "$volume/a100/fast.sh"
 cd "$root"
-for item in ora serving envs outputs ora_sponge_scene ora_uncap_scene; do
+for item in ora serving envs outputs; do
     if [[ ! -e "$item" ]]; then ln -s "/opt/ora/$item" "$item"; fi
+done
+# Older restored RunPod images store these scenes directly under /opt/ora.
+mkdir -p ora_sim
+for scene in ora_sponge_scene ora_uncap_scene; do
+    [[ -d "ora_sim/$scene" ]] && continue
+    src="/opt/ora/ora_sim/$scene"
+    [[ -d "$src" ]] || src="/opt/ora/$scene"
+    ln -s "$src" "ora_sim/$scene"
 done
 for item in /opt/ora/scripts/real2sim/*.py; do
     if [[ ! -e scripts/real2sim/${item##*/} ]]; then ln -s "$item" scripts/real2sim/; fi

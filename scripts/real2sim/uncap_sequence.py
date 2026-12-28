@@ -3,7 +3,7 @@
 import numpy as np
 
 from ora.playground.stations.yam_uncap_sort import UncapStation
-from ora_uncap_scene.clearance import ArmClearance
+from ora_sim.ora_uncap_scene.clearance import ArmClearance
 
 
 class SequencedStation(UncapStation):

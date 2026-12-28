@@ -5,7 +5,7 @@ Load scene.xml with MuJoCo (tested locally with 4.0.1). The bundled meshes, came
 From the repository root, launch an interactive physics viewer with the top camera. Press R to reset.
 
 ```bash
-envs/abc-sim/.venv/bin/python -m scripts.real2sim.bottle_sim --root ora_roll_scene --mode manual --camera top
+envs/abc-sim/.venv/bin/python -m scripts.real2sim.bottle_sim --root ora_sim/ora_roll_scene --mode manual --camera top
 ```
 
 For a headless test, use the following command.

@@ -6,7 +6,7 @@ from pathlib import Path
 import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "ora_tropicana_scene"
+OUT = ROOT / "ora_sim/ora_tropicana_scene"
 # Millimetres above the table and radius. Empty capped PET bottles.
 # Side-reference silhouette scaled to 66 mm at the widest shoulder.
 # Bottle bottom y~1230, label y~1140..695, waist y~450, cap y~290..184.
@@ -61,7 +61,7 @@ BANDS = [
 
 
 def build(mass_g=30):
-    base = ROOT / "ora_eval_scene"
+    base = ROOT / "ora_sim/ora_eval_scene"
     shutil.copytree(base / "assets", OUT / "assets", dirs_exist_ok=True)
     shutil.copy2(base / "lenses.json", OUT / "lenses.json")
     scene = ET.parse(base / "scene.xml")

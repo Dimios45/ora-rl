@@ -14,7 +14,7 @@ from scipy.spatial.transform import Rotation
 from scripts.real2sim.bottle_sim import BottleSim
 
 ROOT = Path(__file__).resolve().parents[2]
-SCENE = ROOT / "ora_sponge_scene"
+SCENE = ROOT / "ora_sim/ora_sponge_scene"
 R = 0.0345
 MASS = 0.016
 TABLE = 0.75
@@ -67,7 +67,7 @@ def poses(layout, rng=None):
 def build():
     from scripts.real2sim.sponge_fingers import add_fingers
 
-    src = ROOT / "ora_eval_scene"
+    src = ROOT / "ora_sim/ora_eval_scene"
     shutil.copytree(src / "assets", SCENE / "assets", dirs_exist_ok=True)
     shutil.copyfile(src / "lenses.json", SCENE / "lenses.json")
     tree = ET.parse(src / "scene.xml")

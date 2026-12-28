@@ -1,30 +1,33 @@
-# SpongeRL · Ora on a bimanual YAM
+# Ora RL · Real → Sim → Real
 
-This fork adds six MuJoCo scenes, GRPO training tools and a paired comparison of base Ora with SpongeRL Update 6. The task is to put every yellow sponge ball in the box, using one hand at a time.
+Fine-tune **Ora** with **Group Relative Policy Optimization (GRPO)** on an ABC Sim task or a custom MuJoCo scene. This fork includes the rollout worker, LoRA trainer and six tabletop scenes built around two YAM arms at SRA VJTI.
 
-**[Watch the comparison](https://dimios45-spongebench-30.static.hf.space/)** · [Hardware trials](https://dimios45-spongebench-30.static.hf.space/#real-1) · [Checkpoints](https://huggingface.co/Dimios45/spongerl) · [Reproduce the benchmark](docs/spongebench/README.md) · [Training guide](docs/spongebench/training.md)
+**[Start training](docs/grpo.md)** · [Browse the scenes](ora_sim/README.md) · [Watch rollouts](https://huggingface.co/spaces/Dimios45/SpongeBench-30) · [Explore the checkpoints](https://huggingface.co/Dimios45/spongerl)
 
-| Recorded result | Base Ora | SpongeRL |
-|---|---:|---:|
-| All balls placed in simulation | 1/30 | 3/30 |
-| Balls placed across simulated trials | 51/135 | 59/135 |
-| Mean timed reward on the 21 four-ball scenes | 0.295 | 0.438 |
-| Operator-labeled hardware successes | 2/5 | 4/5 |
+| ABC Sim · Bottles into a bin | Custom MuJoCo · Sponge balls into a box |
+|:---:|:---:|
+| ![Two simulated arms move four bottles into an orange bin at 3× playback](docs/media/ora-abc-bottles.gif) | ![Two simulated YAM arms pick up smiley balls and drop them into a box at 5× playback](docs/media/ora-yam-sponge.gif) |
+| [Train on an ABC task](docs/grpo.md#abc-sim) | [Train on a YAM scene](docs/grpo.md#custom-yam-scene) |
 
-These are small samples. Each simulated layout was attempted once per model. The five physical setups were recreated by hand and scored by the operator. See [what the results mean](docs/spongebench/README.md#reading-the-results) before comparing success rates.
+## What you can do
 
-## Start with a local simulation
+- **Run on-policy RL.** Sample several attempts from the same starting layout with SGLang. GRPO compares their rewards and updates Ora with LoRA.
+- **Build a task around your hardware.** Match the table, objects and camera views in MuJoCo. Randomize the starts and define what earns a reward.
+- **Take the policy back to the robot.** Compare base and fine-tuned Ora on matched simulation layouts before deploying on YAM.
 
-From the repository root, use Python 3.12 and [uv](https://docs.astral.sh/uv/). The following smoke test needs no robot, policy weights or GPU server.
+## Real → Sim → Real with SpongeRL
 
-```bash
-uv run --no-project --python 3.12 --with mujoco==4.0.1 --with numpy --with scipy \
-  python -m scripts.real2sim.sponge_replay --seed 3 --headless
-```
+We used one overhead camera and two wrist cameras to recreate our workspace. We trained Ora BF16 in MuJoCo, merged the adapter and served the policy in FP8 on an RTX 4090. Karma connected the policy to the physical arms.
 
-Remove `--headless` for the desktop viewer. This checks the free-box scene with the arms holding home. The [published comparison](docs/spongebench/README.md#render-the-30-starts) uses an anchored box, hardware-derived timing and a separate set of scenes.
+| Real YAM · overhead camera | MuJoCo · reconstructed view |
+|:---:|:---:|
+| ![Four yellow sponge balls around a cardboard box between the real YAM arms](docs/spongebench/yam-overhead.jpg) | ![The same starting layout rendered from the calibrated MuJoCo camera](docs/spongebench/mujoco-overhead.jpg) |
 
-[Scene catalog](docs/spongebench/README.md#scene-catalog) · [Measured geometry](scripts/real2sim/measurements.md) · [Space source](scripts/real2sim/showcase) · [Upstream repository](https://github.com/vovw/ora-rl)
+[Reconstruct the workspace](docs/grpo.md#adapt-a-real-workspace) · [SpongeRL training recipe](docs/spongebench/training.md) · [W&B training curves](https://forge.coreweave.com/wandb/gadatirth45-sra/spongerl-public/reports/SpongeRL--VmlldzoxODQ4MjE4OQ==)
+
+## Documentation
+
+[Local smoke test](docs/grpo.md#check-a-scene-locally) · [Modal setup](docs/modal-dev.md) · [Paired evaluation](docs/spongebench/README.md) · [Ora inference and playgrounds](#usage) · [Upstream repository](https://github.com/vovw/ora-rl)
 
 ---
 

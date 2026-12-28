@@ -1,4 +1,4 @@
-> **Looking for SpongeBench-30?** The [fork guide](../docs/spongebench/README.md) covers the published anchored-box comparison, hardware trials, installation and training. The notes below describe the original scene and standalone exports.
+> **Looking for SpongeBench-30?** The [fork guide](../../docs/spongebench/README.md) covers the published anchored-box comparison, hardware trials, installation and training. The notes below describe the original scene and standalone exports.
 
 # SpongeRL · YAM Real2Sim
 
@@ -14,7 +14,7 @@ python -m scripts.real2sim.sponge_replay --seed 3 --recorded --headless
 python -m scripts.real2sim.sponge_replay --seed 3 --recorded
 ```
 
-Omit `--recorded` for a static start. The scene file is `ora_sponge_scene/scene.xml`. Use the home keyframe for seed 0. Seeds 0–4 are the five measured starts in order. Larger nonnegative seeds select a measured home and box with deterministic XY jitter up to 32 mm on each ball, random face rotations and rejection of overlapping starts. The download contains the MuJoCo replay, assets, and the five recorded command and joint traces. Keep the traces local if you do not want to share hardware data. Training and the policy bridge live in the full ora-rl repo.
+Omit `--recorded` for a static start. The scene file is `ora_sim/ora_sponge_scene/scene.xml`. Use the home keyframe for seed 0. Seeds 0–4 are the five measured starts in order. Larger nonnegative seeds select a measured home and box with deterministic XY jitter up to 32 mm on each ball, random face rotations and rejection of overlapping starts. The download contains the MuJoCo replay, assets, and the five recorded command and joint traces. Keep the traces local if you do not want to share hardware data. Training and the policy bridge live in the full ora-rl repo.
 
 ## Scene and calibration
 

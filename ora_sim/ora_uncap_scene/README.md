@@ -50,7 +50,7 @@ envs/abc-sim/.venv/bin/python -m scripts.real2sim.uncap_demo --output outputs/un
 ```
 
 The second command uses ffmpeg. Run scripts.real2sim.uncap_sort as a module
-to rebuild scene.xml from ora_roll_scene. After physics changes copy the regenerated outputs/uncap-preview/controls.npy to ora_uncap_scene before packaging. The station and GRPO task ID is yam_uncap_sort.
+to rebuild scene.xml from ora_sim/ora_roll_scene. After physics changes copy the regenerated outputs/uncap-preview/controls.npy to ora_sim/ora_uncap_scene before packaging. The station and GRPO task ID is yam_uncap_sort.
 The adapter provides the cropped top camera, both remapped wrist cameras
 and a 20D state, and accepts five 20D actions per chunk.
 

@@ -10,7 +10,7 @@ import numpy as np
 
 from scripts.real2sim.bottle_sim import BottleSim, DEFAULT
 
-SCENE = Path(__file__).resolve().parents[2] / "ora_roll_scene"
+SCENE = Path(__file__).resolve().parents[2] / "ora_sim/ora_roll_scene"
 EP = Path.home() / "karma/demos/ora-icl-roll-marker-20261220-071647/demo-02"
 TABLE = 0.750
 R, BORE, H = 0.0425, 0.0225, 0.099

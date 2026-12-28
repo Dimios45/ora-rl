@@ -252,7 +252,7 @@ if __name__ == "__main__":
         args.scene = args.scene or SCENE
         args.prompt = args.prompt or ROLL_PROMPT
     else:
-        args.scene = args.scene or Path("ora_eval_scene")
+        args.scene = args.scene or Path("ora_sim/ora_eval_scene")
         if args.scene.name == "ora_tropicana_scene":
             args.prompt = args.prompt or "Place both Tropicana bottles upright inside the cardboard box, one at a time. Use whichever arm can reach each bottle."
             if args.layout_seed is None:

@@ -5,7 +5,7 @@ import copy
 import mujoco as mj
 
 from ora.playground.stations.yam_bottles import BottleStation
-from ora_uncap_scene.clearance import ArmClearance, ArmGuard
+from ora_sim.ora_uncap_scene.clearance import ArmClearance, ArmGuard
 from scripts.real2sim.uncap_reward import TASK, UncapReward
 from scripts.real2sim.uncap_sort import PROMPT, UncapSim
 

@@ -16,7 +16,7 @@ import numpy as np
 
 from ora.playground.stations.yam_sponge import TASK, make
 from ora.robot.protocol import encode_jpeg_rgb
-from ora_uncap_scene.clearance import ArmClearance
+from ora_sim.ora_uncap_scene.clearance import ArmClearance
 from scripts.real2sim.sponge_reward import DEADLINES, SCORES
 
 URL = "http://127.0.0.1:18202"
